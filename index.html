@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend AI Cloud · MVP layanan klaster AI swalayan</title>
+<meta name="description" content="MVP Ascend AI Cluster Cloud Service: klaster AI berbasis chip Ascend yang bisa dipesan sendiri dan dibayar per jam. Proyek DX Roadmap Step 3 oleh Justin Fairman Tan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23c7000b'/%3E%3Cpath d='M7 19 13 6l6 13M9.6 14h6.8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="site">
+<header class="nav">
+  <a class="mark" href="#top"><span class="logo"></span>Ascend AI Cloud</a>
+  <nav aria-label="Bagian halaman"><a href="#masalah">Masalah</a><a href="#cara">Cara kerja</a><a href="#harga">Harga</a><a href="#validasi">Validasi</a></nav>
+  <span class="sp"></span>
+  <a class="btn s" href="validasi.html">Dashboard validasi</a>
+  <a class="btn s p" href="app.html">Coba konsol</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hcopy">
+    <p class="kick"><span class="pill p-warn">MVP</span> Venture DX Roadmap Step 3 · data simulasi</p>
+    <h1>Klaster AI siap dalam 10 menit. Bayar per jam kartu.</h1>
+    <p class="hl">Ascend AI Cloud memberi tim AI enterprise akses swalayan ke klaster chip Ascend: daftar, pilih ukuran, latih model, lalu jadikan API. Tanpa membangun pusat data sendiri, tanpa menunggu pasokan GPU impor.</p>
+    <div class="cta"><a class="btn p" href="app.html">Coba konsol MVP</a><a class="btn" href="#pilot">Daftar pilot Maret 2027</a></div>
+    <p class="xs muted">Konsep usulan Justin Fairman Tan. Bukan produk atau situs resmi Huawei.</p>
+  </div>
+  <div class="hvis card" aria-label="Contoh klaster 64 kartu sedang melatih model">
+    <div class="ch"><b>train-7c21a0</b><span class="muted sm">64 kartu Ascend · MindSpore</span><span class="sp"></span><span class="status run"><i></i>Berjalan</span></div>
+    <div class="board" id="board"></div>
+    <div class="hstat"><div><span class="muted xs">Progres</span><b class="num" id="hp">0%</b></div><div><span class="muted xs">Loss</span><b class="num" id="hl">2,65</b></div><div><span class="muted xs">Biaya berjalan</span><b class="num" id="hc">CNY 0</b></div></div>
+  </div>
+</section>
+
+<section class="band" id="masalah">
+  <div class="bhead"><h2>Masalah yang diselesaikan</h2><p class="muted">Dari Step 2 DX Roadmap: akses komputasi AI yang terbatas dan mahal adalah masalah bisnis nomor satu bagi pelanggan enterprise Huawei.</p></div>
+  <div class="trio">
+    <article class="card pad"><h3>Pasokan GPU impor tidak pasti</h3><p class="muted sm">Kontrol ekspor membuat akselerator impor sulit didapat dan jadwal proyek AI ikut tertahan.</p></article>
+    <article class="card pad"><h3>Membangun klaster sendiri mahal dan lama</h3><p class="muted sm">Pusat data, jaringan antar-chip, dan tim operasi butuh modal besar sebelum model pertama dilatih.</p></article>
+    <article class="card pad"><h3>Data harus tetap di dalam negeri</h3><p class="muted sm">Bank, pemerintah, dan rumah sakit butuh komputasi skala besar yang memenuhi aturan kedaulatan data.</p></article>
+  </div>
+  <div class="fact card pad"><b class="num">+122,4%</b><p>Pertumbuhan pasar AI IaaS Tiongkok pada semester pertama 2025 (CNY 19,87 miliar). IDC memproyeksikan pasar ini mendekati CNY 150 miliar pada 2029. <a href="https://www.idc.com/?p=104376" target="_blank" rel="noopener">Sumber: IDC, Oktober 2025</a></p></div>
+</section>
+
+<section class="band" id="cara">
+  <div class="bhead"><h2>Cara kerja: lima langkah swalayan</h2><p class="muted">Setiap langkah di konsol MVP menguji satu asumsi tentang pelanggan.</p></div>
+  <ol class="flow">
+    <li><b>Daftar</b><span>Verifikasi email, dokumen, pernyataan pemakaian akhir, dan pembayaran.</span><em>Uji: mau daftar tanpa sales?</em></li>
+    <li><b>Pilih klaster</b><span>16, 64, atau 384 kartu, dengan estimasi biaya sebelum memesan.</span><em>Uji: pilih cloud daripada bangun sendiri?</em></li>
+    <li><b>Latih model</b><span>Training dengan checkpoint dan pemulihan otomatis saat node gagal.</span><em>Uji: percaya pada keandalan klaster?</em></li>
+    <li><b>Deploy</b><span>Model jadi endpoint API dengan auto-scale.</span><em>Uji: alur dari model ke produksi cukup cepat?</em></li>
+    <li><b>Monitor</b><span>Tagihan, batas anggaran, dan peringatan di satu tempat.</span><em>Uji: mau bayar per jam kartu?</em></li>
+  </ol>
+</section>
+
+<section class="band" id="harga">
+  <div class="bhead"><h2>Perkirakan biaya Anda</h2><p class="muted">Harga contoh untuk wawancara pelanggan, bukan daftar harga resmi.</p></div>
+  <div class="calc card">
+    <div class="pad cin">
+      <label class="fld">Jumlah kartu Ascend<div class="seg" id="cc"><button data-c="16">16</button><button data-c="64" class="on">64</button><button data-c="384">384</button></div></label>
+      <label class="fld">Durasi training: <b id="hv">12 jam</b><input type="range" id="hrs" min="1" max="72" value="12"></label>
+      <label class="fld">Permintaan API per bulan: <b id="rv">1 juta</b><input type="range" id="req" min="0" max="20" value="1"></label>
+    </div>
+    <div class="pad cout sum">
+      <div class="row"><span class="muted" id="l1"></span><span class="num" id="o1"></span></div>
+      <div class="row"><span class="muted">Penyimpanan dan transfer (4%)</span><span class="num" id="o2"></span></div>
+      <div class="row"><span class="muted" id="l3"></span><span class="num" id="o3"></span></div>
+      <div class="row tot"><span>Perkiraan total</span><span class="num" id="o4"></span></div>
+      <a class="btn p w" href="app.html#klaster" style="margin-top:12px">Coba pesan di konsol</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="validasi">
+  <div class="bhead"><h2>Apa yang sedang divalidasi</h2><p class="muted">MVP ini dipakai untuk menguji prototipe ke 10 calon pelanggan enterprise (Januari 2027), sebelum pilot functional MVP 64 kartu (Maret 2027).</p></div>
+  <div class="vgrid">
+    <div class="card pad"><h3>Tiga asumsi</h3><ol class="asm"><li>Enterprise lebih memilih klaster di cloud daripada membangun sendiri.</li><li>Dukungan PyTorch cukup untuk memindahkan pekerjaan yang ada.</li><li>Pelanggan bersedia membayar per jam kartu.</li></ol></div>
+    <div class="card pad"><h3>Kriteria lulus pilot</h3><ul class="crit"><li><b class="num">≥ 3</b> pelanggan pilot bersedia membayar</li><li><b class="num">≥ 60%</b> utilisasi klaster</li><li><b class="num">&lt; 30 menit</b> pemulihan otomatis job training</li></ul><a class="btn w" href="validasi.html">Lihat hasil sesi validasi</a></div>
+  </div>
+</section>
+
+<section class="band" id="pilot">
+  <div class="bhead"><h2>Daftar pilot Maret 2027</h2><p class="muted">Kami mencari 3 organisasi untuk pilot klaster 64 kartu.</p></div>
+  <form class="card pad pilot" id="pf" novalidate>
+    <div class="two"><label class="fld">Nama organisasi<input type="text" name="org" required autocomplete="organization"></label>
+    <label class="fld">Email kerja<input type="email" name="email" required autocomplete="email"></label></div>
+    <div class="two"><label class="fld">Segmen<select name="segment"><option>Enterprise menengah</option><option>Lab riset atau kampus</option><option>Startup AI</option><option>Enterprise besar</option></select></label>
+    <label class="fld">Kebutuhan kartu<select name="cards"><option>16 kartu</option><option selected>64 kartu</option><option>384 kartu</option><option>Belum tahu</option></select></label></div>
+    <label class="fld">Pekerjaan AI yang ingin dijalankan<textarea name="use" rows="3" placeholder="mis. fine-tune model bahasa untuk layanan pelanggan"></textarea></label>
+    <p class="xs err hide" id="perr"></p>
+    <div class="pfoot"><p class="xs muted">MVP ini tidak punya server: data tersimpan di browser perangkat ini saja dan bisa diekspor dari dashboard validasi.</p><button class="btn p">Kirim minat</button></div>
+  </form>
+</section>
+</main>
+
+<footer class="foot2">
+  <div><span class="logo"></span><b>Ascend AI Cloud</b></div>
+  <p>MVP untuk Step 3 <i>Validate New Ventures</i> dalam Huawei DX Roadmap (kerangka David L. Rogers). Dibuat oleh Justin Fairman Tan (201012520008). Konsep usulan penulis, bukan produk, harga, atau situs resmi Huawei. Ascend, CANN, MindSpore, dan Pangu adalah teknologi milik Huawei.</p>
+</footer>
+<script src="assets/core.js"></script>
+<script src="assets/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsol MVP · Ascend AI Cloud</title>
+<meta name="description" content="Konsol MVP Ascend AI Cluster Cloud Service: daftar, pilih klaster, latih model, deploy, dan monitor. Simulasi untuk uji calon pelanggan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23c7000b'/%3E%3Cpath d='M7 19 13 6l6 13M9.6 14h6.8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M16 14.5h.01"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+ <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+</svg>
+<div class="app">
+<nav class="rail" aria-label="Navigasi utama">
+  <a class="mark" href="index.html"><span class="logo"></span>Ascend AI Cloud</a>
+  <div class="g">Perjalanan pelanggan</div>
+  <a class="n" href="#daftar" data-v="daftar"><svg class="i"><use href="#i-shield"/></svg>1. Daftar</a>
+  <a class="n" href="#klaster" data-v="klaster"><svg class="i"><use href="#i-grid"/></svg>2. Pilih klaster</a>
+  <a class="n" href="#latih" data-v="latih"><svg class="i"><use href="#i-pulse"/></svg>3. Latih model</a>
+  <a class="n" href="#deploy" data-v="deploy"><svg class="i"><use href="#i-bolt"/></svg>4. Deploy</a>
+  <a class="n" href="#monitor" data-v="monitor"><svg class="i"><use href="#i-wallet"/></svg>5. Monitor</a>
+  <div class="g">Validasi</div>
+  <a class="n" href="validasi.html"><svg class="i"><use href="#i-chart"/></svg>Dashboard validasi</a>
+  <a class="n" href="index.html"><svg class="i"><use href="#i-home"/></svg>Halaman utama</a>
+  <div class="ft">MVP konsep usulan Justin Fairman Tan untuk Step 3 DX Roadmap. Bukan konsol resmi Huawei Cloud. Semua klaster, harga, dan angka adalah simulasi.</div>
+</nav>
+<div class="main">
+  <header class="top">
+    <div class="crumb" id="crumb"></div><span class="sp"></span>
+    <span class="tag"><i></i>MVP, data simulasi</span>
+    <button class="btn s" id="sesBtn"><svg class="i" style="width:16px;height:16px"><use href="#i-clip"/></svg><span>Mulai sesi validasi</span></button>
+    <div class="av" id="av">?</div>
+  </header>
+  <div class="sesbar hide" id="sesbar"></div>
+  <nav class="mnav" aria-label="Navigasi"><a href="#daftar" data-v="daftar">Daftar</a><a href="#klaster" data-v="klaster">Klaster</a><a href="#latih" data-v="latih">Latih</a><a href="#deploy" data-v="deploy">Deploy</a><a href="#monitor" data-v="monitor">Monitor</a><a href="validasi.html">Validasi</a></nav>
+  <div class="stepwrap"><div class="steps" id="steps"></div></div>
+
+  <section class="view" id="v-daftar"></section>
+  <section class="view" id="v-klaster"></section>
+  <section class="view" id="v-latih"></section>
+  <section class="view" id="v-deploy"></section>
+  <section class="view" id="v-monitor"></section>
+</div></div>
+
+<dialog class="dlg" id="dlg"></dialog>
+<script src="assets/core.js"></script>
+<script src="assets/console.js"></script>
+</body>
+</html>
