@@ -23,11 +23,11 @@
   let cards = 64;
   function calc() {
     const h = +$('#hrs').value, r = +$('#req').value;
-    $('#hv').textContent = h + ' jam'; $('#rv').textContent = r ? fmt(r) + ' juta' : 'belum ada';
+    $('#hv').textContent = h + (h === 1 ? ' hour' : ' hours'); $('#rv').textContent = r ? fmt(r) + ' million' : 'none yet';
     const t = cards * h * PRICE.cardHour, s = t * PRICE.storageRate, q = r * 1000 * PRICE.per1kReq;
-    $('#l1').textContent = `${cards} kartu × ${h} jam × CNY ${fmt(PRICE.cardHour, 1)}`;
+    $('#l1').textContent = `${cards} cards × ${h} h × CNY ${fmt(PRICE.cardHour, 1)}`;
     $('#o1').textContent = 'CNY ' + fmt(t); $('#o2').textContent = 'CNY ' + fmt(s);
-    $('#l3').textContent = `Inferensi, ${r ? fmt(r) + ' juta' : '0'} permintaan`; $('#o3').textContent = 'CNY ' + fmt(q);
+    $('#l3').textContent = `Inference, ${r ? fmt(r) + ' million' : '0'} requests`; $('#o3').textContent = 'CNY ' + fmt(q);
     $('#o4').textContent = 'CNY ' + fmt(t + s + q);
   }
   $('#cc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); cards = +b.dataset.c; $$('#cc button').forEach(x => x.classList.toggle('on', x === b)); calc(); });
@@ -38,10 +38,10 @@
   $('#pf').addEventListener('submit', e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target)), err = $('#perr');
-    if (!d.org.trim()) { err.textContent = 'Isi nama organisasi.'; err.classList.remove('hide'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Isi email kerja yang valid.'; err.classList.remove('hide'); return; }
+    if (!d.org.trim()) { err.textContent = 'Enter the organization name.'; err.classList.remove('hide'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Enter a valid work email.'; err.classList.remove('hide'); return; }
     err.classList.add('hide');
     V.addLead(d); e.target.reset();
-    toast('Terima kasih. Minat pilot tercatat di dashboard validasi');
+    toast('Thank you. Your pilot interest is recorded in the validation dashboard');
   });
 })();

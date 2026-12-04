@@ -2,49 +2,49 @@
 
 **Live demo:** https://justftan.github.io/Ascend-AI-Cloud-MVP/
 
-MVP untuk venture **Ascend AI Cluster Cloud Service**, hasil **Step 3: Validate New Ventures** dalam *Huawei Digital Transformation Roadmap* (kerangka David L. Rogers, *The Digital Transformation Roadmap*).
+MVP of the **Ascend AI Cluster Cloud Service** venture, from **Step 3: Validate New Ventures** of the *Huawei Digital Transformation Roadmap* (David L. Rogers' framework, *The Digital Transformation Roadmap*).
 
-Dibuat oleh **Justin Fairman Tan** (201012520008).
+Built by **Justin Fairman Tan** (201012520008).
 
-> Konsep usulan penulis untuk tugas akademik. Bukan produk, harga, atau situs resmi Huawei. Semua klaster, harga, training, dan hasil model adalah **simulasi** di browser. Ascend, CANN, MindSpore, dan Pangu adalah teknologi milik Huawei.
+> A concept proposed by the author for an academic assignment. Not an official Huawei product, price list or website. All clusters, prices, training runs and model outputs are **simulated** in the browser. Ascend, CANN, MindSpore and Pangu are Huawei technologies.
 
-## Masalah yang diuji
+## The problem being tested
 
-Dari Step 2: enterprise sulit memperoleh komputasi AI skala besar yang andal, karena pasokan GPU impor dibatasi kontrol ekspor, membangun klaster sendiri mahal, dan data harus tetap di dalam negeri. Pasar AI IaaS Tiongkok tumbuh 122,4% pada H1 2025 dan diproyeksikan mendekati CNY 150 miliar pada 2029 ([IDC, Okt 2025](https://www.idc.com/?p=104376)).
+From Step 2: enterprises struggle to get reliable large-scale AI compute. Imported GPU supply is limited by export controls, building a cluster in-house is costly, and data must stay in the country. China's AI IaaS market grew 122.4% in H1 2025 and is projected to approach CNY 150 billion by 2029 ([IDC, Oct 2025](https://www.idc.com/?p=104376)).
 
-## Isi MVP
+## What's in the MVP
 
-| Halaman | Fungsi |
+| Page | Purpose |
 | --- | --- |
-| `index.html` | Halaman utama: masalah, cara kerja 5 langkah, kalkulator biaya, asumsi dan kriteria lulus pilot, formulir minat pilot |
-| `app.html` | Konsol 5 langkah yang berfungsi: daftar dan verifikasi, pilih klaster dengan estimasi biaya dan batas anggaran, training dengan kurva loss langsung, checkpoint dan simulasi gangguan node (pemulihan otomatis), deploy menjadi endpoint API yang bisa dipanggil, monitor tagihan dan peringatan |
-| `validasi.html` | Dashboard validasi: funnel lima langkah, waktu dan kejelasan tiap langkah, kesediaan membayar, harga wajar, status tiga asumsi, ekspor CSV |
+| `index.html` | Home: the problem, the five-step flow, a cost calculator, assumptions and pilot pass criteria, a pilot-interest form |
+| `app.html` | A working five-step console: sign-up and verification; cluster choice with a cost estimate and budget limit; training with a live loss curve, checkpoints and a simulated node failure (automatic recovery); deployment as a callable API endpoint; billing and alerts |
+| `validation.html` | Validation dashboard: five-step funnel, time and clarity per step, willingness to pay, fair price, status of the three assumptions, CSV export |
 
-### Tiga asumsi yang divalidasi
+### Three assumptions under test
 
-1. Enterprise lebih memilih klaster di cloud daripada membangun sendiri.
-2. Dukungan PyTorch cukup untuk memindahkan pekerjaan yang ada.
-3. Pelanggan bersedia membayar per jam kartu.
+1. Enterprises prefer a cloud cluster to building their own.
+2. PyTorch support is enough to move existing workloads.
+3. Customers are willing to pay per card-hour.
 
-Kriteria lulus pilot functional MVP (Maret 2027): minimal 3 pelanggan bersedia membayar, utilisasi klaster ≥ 60%, pemulihan otomatis job training < 30 menit.
+Pass criteria for the functional MVP pilot (March 2027): at least 3 customers willing to pay, cluster utilization of 60% or more, and automatic recovery of training jobs in under 30 minutes.
 
-## Cara memakai untuk sesi validasi
+## Running a validation session
 
-1. Buka **Konsol**, klik **Mulai sesi validasi**, isi nama samaran peserta.
-2. Biarkan peserta menjalankan lima langkah sendiri. Waktu tiap langkah tercatat otomatis.
-3. Di tiap langkah, klik **Catat umpan balik langkah ini** (kejelasan 1–5, selesai tanpa bantuan, catatan).
-4. Di langkah Monitor, klik **Akhiri sesi validasi** dan isi kesediaan membayar, harga wajar, dan minat pilot.
-5. Buka **Dashboard validasi** untuk melihat hasil, lalu **Ekspor sesi (CSV)** untuk laporan.
+1. Open the **console** and click **Start validation session**. Enter a pseudonym for the participant.
+2. Let the participant go through the five steps on their own. Time on each step is recorded automatically.
+3. At each step, click **Log feedback for this step** (clarity 1–5, completed unaided, notes).
+4. On the Monitor step, click **End validation session** and record willingness to pay, fair price and pilot interest.
+5. Open the **validation dashboard** to see results, then **Export sessions (CSV)** for your report.
 
-Tombol **Muat data contoh** di dashboard menampilkan 10 sesi simulasi untuk presentasi. Data contoh selalu diberi label dan bisa dihapus.
+**Load sample data** on the dashboard shows 10 simulated sessions for presentations. Sample data is always labelled and can be removed.
 
-Tidak ada server: semua data tersimpan di `localStorage` browser yang dipakai.
+There is no server: all data is kept in the browser's `localStorage`.
 
-## Teknologi
+## Tech
 
-HTML, CSS, dan JavaScript murni, tanpa build step dan tanpa dependensi. Font: IBM Plex Sans dan IBM Plex Mono (Google Fonts).
+Plain HTML, CSS and JavaScript. No build step, no dependencies. Fonts: IBM Plex Sans and IBM Plex Mono (Google Fonts).
 
 ## Deploy
 
 - **GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
-- **Vercel:** Import repository ini, framework preset *Other*, tanpa build command, output directory `.` (root).
+- **Vercel:** import this repository, framework preset *Other*, no build command, output directory `.` (root).

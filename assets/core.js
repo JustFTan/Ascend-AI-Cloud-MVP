@@ -3,7 +3,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const fmt = (n, d = 0) => Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = (p = '') => p + Math.random().toString(16).slice(2, 8);
 
@@ -15,45 +15,45 @@
     del(k) { try { localStorage.removeItem(k); } catch { delete mem[k]; } }
   };
 
-  /* price list used for interviews (example values, not an official price list) */
+  /* example prices for customer interviews, not an official price list */
   const PRICE = { cardHour: 8.3, storageRate: 0.04, per1kReq: 0.42 };
   const SIZES = [
-    { id: 's', name: 'Kecil', cards: 16, fit: 'Eksperimen dan fine-tune model kecil' },
-    { id: 'm', name: 'Sedang', cards: 64, fit: 'Fine-tune model menengah, training rutin' },
-    { id: 'l', name: 'Besar', cards: 384, fit: 'Training model besar dalam satu supernode' }
+    { id: 's', name: 'Small', cards: 16, fit: 'Experiments and small-model fine-tuning' },
+    { id: 'm', name: 'Medium', cards: 64, fit: 'Mid-size fine-tuning, routine training' },
+    { id: 'l', name: 'Large', cards: 384, fit: 'Large-model training in one supernode' }
   ];
   const TEMPLATES = [
-    { id: 'kredit', name: 'Model risiko kredit', kind: 'Tabular, klasifikasi', cardHours: 730, fw: 'MindSpore', dataset: 'obs://data-anda/pengajuan-kredit' },
-    { id: 'intent', name: 'Klasifikasi niat pelanggan', kind: 'Teks, fine-tune Pangu', cardHours: 1240, fw: 'Fine-tune Pangu', dataset: 'obs://data-anda/percakapan-cs' }
+    { id: 'credit', name: 'Credit risk model', kind: 'Tabular classification', cardHours: 730, fw: 'MindSpore', dataset: 'obs://your-data/loan-applications' },
+    { id: 'intent', name: 'Customer intent classifier', kind: 'Text, Pangu fine-tune', cardHours: 1240, fw: 'Pangu fine-tune', dataset: 'obs://your-data/support-chats' }
   ];
 
   const DEFAULT = {
-    org: { name: '', industry: '', email: '', region: 'Tiongkok, Guiyang' },
+    org: { name: '', industry: '', email: '', region: 'China, Guiyang' },
     ver: { email: false, docs: false, enduse: false, pay: '' },
-    cluster: { size: 1, fw: 'MindSpore', template: 'kredit', dataset: TEMPLATES[0].dataset, budget: 20000, created: false },
+    cluster: { size: 1, fw: 'MindSpore', template: 'credit', dataset: TEMPLATES[0].dataset, budget: 20000, created: false },
     job: null,
     endpoint: null,
     usage: { cardHours: 0, requests: 0, log: [] }
   };
   const S = {
-    get() { return Object.assign(structuredClone(DEFAULT), store.get('aac.state', {})); },
-    save(s) { store.set('aac.state', s); },
-    reset() { store.del('aac.state'); }
+    get() { return Object.assign(structuredClone(DEFAULT), store.get('aac.en.state', {})); },
+    save(s) { store.set('aac.en.state', s); },
+    reset() { store.del('aac.en.state'); }
   };
 
   /* validation sessions: one per interview participant */
   const V = {
-    all() { return store.get('aac.sessions', []); },
-    saveAll(a) { store.set('aac.sessions', a); },
-    active() { const id = store.get('aac.active', null); return id ? V.all().find(s => s.id === id) || null : null; },
+    all() { return store.get('aac.en.sessions', []); },
+    saveAll(a) { store.set('aac.en.sessions', a); },
+    active() { const id = store.get('aac.en.active', null); return id ? V.all().find(s => s.id === id) || null : null; },
     start(p) {
       const s = { id: uid('ses-'), participant: p.participant, company: p.company, role: p.role, segment: p.segment, started: Date.now(), steps: {}, wtp: '', price: '', notes: '', finished: null, sim: false };
-      const a = V.all(); a.push(s); V.saveAll(a); store.set('aac.active', s.id); return s;
+      const a = V.all(); a.push(s); V.saveAll(a); store.set('aac.en.active', s.id); return s;
     },
-    update(fn) { const a = V.all(); const i = a.findIndex(s => s.id === store.get('aac.active', null)); if (i < 0) return null; fn(a[i]); V.saveAll(a); return a[i]; },
-    stop() { store.del('aac.active'); },
-    leads() { return store.get('aac.leads', []); },
-    addLead(l) { const a = V.leads(); a.push(Object.assign({ id: uid('lead-'), at: Date.now() }, l)); store.set('aac.leads', a); }
+    update(fn) { const a = V.all(); const i = a.findIndex(s => s.id === store.get('aac.en.active', null)); if (i < 0) return null; fn(a[i]); V.saveAll(a); return a[i]; },
+    stop() { store.del('aac.en.active'); },
+    leads() { return store.get('aac.en.leads', []); },
+    addLead(l) { const a = V.leads(); a.push(Object.assign({ id: uid('lead-'), at: Date.now() }, l)); store.set('aac.en.leads', a); }
   };
 
   const toast = m => { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); } t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
