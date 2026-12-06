@@ -54,7 +54,7 @@ textarea{resize:vertical;line-height:1.45;font:inherit;font-size:14px}
 .steps{grid-template-columns:repeat(7,minmax(0,1fr))}
 .steps a{padding:10px 12px;gap:9px;font-size:13px}
 .steps a .n svg{width:13px;height:13px;stroke-width:2.6}
-@media(max-width:1320px){.steps a span.s{display:none}.steps a{min-height:48px}}
+@media(max-width:1320px){.steps a span.s{display:none}}
 .crumb .stepno{margin-left:8px;font-size:12px;color:var(--faint)}
 /* rail */
 .ws{display:flex;align-items:center;gap:10px;margin:0 2px 6px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);text-align:left;cursor:pointer;width:calc(100% - 4px)}
@@ -238,3 +238,36 @@ details.adv summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--
 .mnav a{flex:none}
 @media(max-width:860px){.crumb .stepno{display:none}}
 #advset{margin:0;border:0;padding:0}#advset summary{margin:0;font-size:14px}#advset[open] summary{margin-bottom:14px}
+
+/* ===== v7: white page, calmer chrome ===== */
+.card,.k,.mcard{box-shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04)}
+.card{border-color:light-dark(#e6e8ee,#232a3b)}
+.rail{background:var(--page);border-right-color:var(--line)}
+.top{background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:saturate(1.4) blur(8px)}
+.ws{background:var(--page)}
+/* stepper: a quiet progress track instead of a boxed bar */
+.stepwrap{padding:20px 28px 0}
+.steps{background:none;border:0;border-radius:0;box-shadow:none;gap:6px;margin-bottom:22px;overflow:visible}
+.steps a{border:0;border-top:3px solid var(--line);border-radius:0;padding:10px 4px 0;min-height:0;align-items:flex-start;background:none}
+.steps a.done{border-top-color:var(--ink)}
+.steps a.on{background:none;border-top-color:var(--ind)}
+.steps a.on::after{display:none}
+.steps a .n{width:22px;height:22px;font-size:11px}
+.steps a.on .n{box-shadow:none;background:var(--ind);border-color:var(--ind);color:#fff}
+.steps a.lk{opacity:.55}
+.steps a:hover:not(.on){border-top-color:var(--line2)}
+.steps a.done:hover:not(.on){border-top-color:var(--ink2)}
+/* headings and helper banner */
+h1.t{font-size:24px}
+.lead{max-width:760px;line-height:1.55}
+.ctx{background:var(--indw);border-color:color-mix(in srgb,var(--ind) 22%,var(--line));box-shadow:none}
+.note{background:var(--canvas);border-color:transparent}
+.sec{border-bottom-color:light-dark(#eef0f4,#232a3b)}
+table.t th{background:var(--page);color:var(--faint)}
+.drop{background:light-dark(#fbfcfe,#121725)}
+.k .v{font-size:26px}
+.btn.p{box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.btn:not(.p):not(.ghost){box-shadow:0 1px 1px rgba(16,24,40,.04)}
+.mcard:hover:not(.dim){border-color:var(--line2)}
+.sz{background:var(--page)}
+@media(max-width:1320px){.steps a{padding-top:8px}}

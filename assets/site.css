@@ -1,5 +1,5 @@
 /* landing page */
-body.site{background:var(--canvas)}
+body.site{background:var(--page)}
 .nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;padding:12px 32px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .mark{padding:0}
 .nav nav{display:flex;gap:4px}.nav nav a{padding:6px 10px;border-radius:7px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:14px}.nav nav a:hover{background:var(--canvas)}

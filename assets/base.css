@@ -6,7 +6,7 @@
    LAYOUT: light console with a left rail; marketplace leads with the grid, details in a right panel. */
 :root{color-scheme:light dark;
 --ink:light-dark(#101626,#e8ebf3);--ink2:light-dark(#2a3143,#c9cfdc);--muted:light-dark(#5b6478,#98a1b5);--faint:light-dark(#8b93a6,#6c758a);
---canvas:light-dark(#f4f5f8,#0b0e16);--surface:light-dark(#ffffff,#121725);--raised:light-dark(#fafbfc,#171d2d);
+--page:light-dark(#ffffff,#0b0e16);--canvas:light-dark(#f2f4f7,#0b0e16);--surface:light-dark(#ffffff,#121725);--raised:light-dark(#fafbfc,#171d2d);
 --line:light-dark(#e4e7ee,#232a3b);--line2:light-dark(#d3d8e3,#2e3649);
 --ind:#3446e0;--ind2:light-dark(#2433b8,#8f9bff);--indw:light-dark(#eef0fe,#1a2147);
 --ok:light-dark(#0b8a5f,#3fd39b);--okw:light-dark(#e6f6ef,#10291f);
@@ -15,7 +15,7 @@
 --brand:#c7000b;--btn:light-dark(#101626,#e8ebf3);--btnfg:light-dark(#ffffff,#0b0e16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--canvas);color:var(--ink);font:14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:14.5px/1.5 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.92em}
 svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

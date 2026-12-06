@@ -12,14 +12,14 @@
   const save = () => S.save(st);
   const ST = [
     ['signup', 'Sign up', 'organization'],
-    ['data', 'Your data', 'upload and check'],
+    ['data', 'Dataset', 'upload and check'],
     ['model', 'Pick a model', 'starting point'],
     ['train', 'Train', 'teach it your data'],
     ['evaluate', 'Test', 'scores, try it'],
     ['deploy', 'Go live', 'connect your apps'],
     ['monitor', 'Costs', 'usage and bill']
   ];
-  const TITLE = { signup: 'Your organization', data: 'Your data', model: 'Pick a model', train: 'Train', evaluate: 'Test the model', deploy: 'Go live', monitor: 'Costs' };
+  const TITLE = { signup: 'Your organization', data: 'Dataset', model: 'Pick a model', train: 'Train', evaluate: 'Test the model', deploy: 'Go live', monitor: 'Costs' };
   const ic = (n, c = '') => `<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
   const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   const pctf = v => fmt(v * 100, 1) + '%';
@@ -139,6 +139,7 @@
   const pillQ = rep => { const e = rep.issues.filter(i => i.lvl === 'err').length, w = rep.issues.filter(i => i.lvl === 'warn').length; return e ? `<span class="pill p-err">${e} error${e > 1 ? 's' : ''}</span>` : w ? `<span class="pill p-warn">${w} warning${w > 1 ? 's' : ''}</span>` : '<span class="pill p-ok">Ready</span>'; };
   const ISS = { ok: ['check', 'ok'], warn: ['alert', 'warn'], err: ['x', 'err'], info: ['info', 'mut'] };
   const issues = rep => `<ul class="iss">${rep.issues.map(i => `<li class="${ISS[i.lvl][1]}">${ic(ISS[i.lvl][0])}<span>${esc(i.msg)}</span></li>`).join('')}</ul>`;
+  let NL = l => l;
   const METH = { LoRA: ['Quick training', 'Adds a small layer of new knowledge. Fast, cheap and good enough for most uses. (LoRA)'], Full: ['Full training', 'Retrains the whole model. Best quality, but slower and needs more chips.'], DPO: ['Learn good vs bad answers', 'Learns which answers you prefer from your good and bad examples. (DPO)'], Standard: ['Standard training', 'Learns from all the columns you picked.'] };
   const short = m => m.name.replace(/ Instruct| Embedded|-Chat|-Distill-Qwen/g, '').replace(/\s+/g, '-').toLowerCase();
   const slug = s => String(s || '').toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'dataset';
@@ -164,7 +165,7 @@
         ${chk('enduse', 'End-use statement', 'Models will not be used for purposes prohibited by export rules or local law', w.enduse ? '<span class="pill p-ok">Done</span>' : '<button class="btn s" data-act="venduse">Read and sign</button>')}
         ${chk('pay', 'Payment method', w.pay || 'Corporate contract or prepaid credit', w.pay ? '<span class="pill p-ok">Done</span>' : '<button class="btn s" data-act="vpay">Set up</button>')}
       </div>
-      <div class="sec foot"><span class="xs muted">${verified() ? 'Your organization is verified.' : 'Fill in the details and finish all four checks to continue.'}</span><button class="btn p" data-go="data" ${verified() ? '' : 'disabled'}>Next: add your data ${ic('arrow')}</button></div></div>
+      <div class="sec foot"><span class="xs muted">${verified() ? 'Your organization is verified.' : 'Fill in the details and finish all four checks to continue.'}</span><button class="btn p" data-go="data" ${verified() ? '' : 'disabled'}>Next: add a dataset ${ic('arrow')}</button></div></div>
       <aside class="card pad"><h2 class="h2s">What you get after verifying</h2>
         <ul class="ticks"><li>Your data is stored only in ${esc(o.region)}</li><li>${MODELS.length} ready-made AI models to start from</li><li>Rent 8 to 384 AI chips, pay only for the hours you use</li><li>Put your model online so your apps can use it</li></ul>
         <div class="note">What we are testing here: can a company sign up on its own, without help from a salesperson?</div></aside>
@@ -185,8 +186,8 @@
     if (!unlocked('data')) { $('#v-data').innerHTML = lockView('data', 'Finish signing up first. Your data will be stored in your organization\'s region.'); return; }
     if (draft) return rDraft();
     const list = st.datasets;
-    $('#v-data').innerHTML = head('Your data', 'The AI learns from examples you give it, like past customer messages with the right category. Upload a file and we check it for mistakes and private information first.', list.length ? `<label class="btn p">${ic('up')}Upload dataset<input type="file" class="hide" id="upf" accept=".csv,.jsonl,.json,.ndjson,.txt,.tsv,.parquet,.xlsx"></label>` : '') + `
-    ${list.length ? `<div class="card tblc"><div class="ch"><h2>Your data files</h2><span class="sp"></span><span class="xs muted">${list.length} saved · stored in ${esc(st.org.region)}</span></div><div class="tw"><table class="t rsp"><thead><tr><th>Name</th><th>What it teaches</th><th class="r">Examples</th><th>Check</th><th>Added</th><th></th></tr></thead><tbody>
+    $('#v-data').innerHTML = head('Dataset', 'The AI learns from examples you give it, like past customer messages with the right category. Upload a file and we check it for mistakes and private information first.', list.length ? `<label class="btn p">${ic('up')}Upload dataset<input type="file" class="hide" id="upf" accept=".csv,.jsonl,.json,.ndjson,.txt,.tsv,.parquet,.xlsx"></label>` : '') + `
+    ${list.length ? `<div class="card tblc"><div class="ch"><h2>Your datasets</h2><span class="sp"></span><span class="xs muted">${list.length} saved · stored in ${esc(st.org.region)}</span></div><div class="tw"><table class="t rsp"><thead><tr><th>Name</th><th>What it teaches</th><th class="r">Examples</th><th>Check</th><th>Added</th><th></th></tr></thead><tbody>
       ${list.map(d => `<tr class="${d.id === st.dsSel ? 'sel' : ''}"><td><div class="fn">${ic('file')}<div><b>${esc(d.name)}</b><span>${esc(d.file)} · ${esc(FORMATS[d.fmt])}</span></div></div></td><td>${esc(TASKS[A.taskOf(d.fmt)])}</td><td class="r num">${fmt(d.rows)}<span class="xs muted"> (${fmt(d.nVal)} kept for testing)</span></td><td>${pillQ(d.rep)}${d.masked ? ' <span class="pill p-ind">Private info hidden</span>' : ''}${d.partial ? ' <span class="pill p-mut">first 8,000 kept</span>' : ''}</td><td class="muted">${new Date(d.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</td>
         <td class="r act">${d.id === st.dsSel ? '<span class="pill p-ind">In use</span>' : `<button class="btn s" data-use="${d.id}">Use</button>`}<button class="btn s ghost" data-dsview="${d.id}" title="Details" aria-label="Details">${ic('eye')}</button><button class="btn s ghost" data-dsdel="${d.id}" title="Delete" aria-label="Delete">${ic('trash')}</button></td></tr>`).join('')}
       </tbody></table></div>${curDs() ? `<div class="sec foot"><span class="xs muted">The model will learn from <b>${esc(curDs().name)}</b>.</span><button class="btn p" data-go="model">Next: pick a model ${ic('arrow')}</button></div>` : ''}</div>` : ''}
@@ -328,12 +329,12 @@
     const list = MODELS.filter(m => (hubTask === 'all' || (hubTask === 'fit' ? fits(m, d) : m.task === hubTask)) && (!q || (m.name + m.org + m.license + m.arch).toLowerCase().includes(q)));
     const counts = Object.fromEntries(Object.keys(TASKS).map(t => [t, MODELS.filter(m => m.task === t).length]));
     $('#v-model').innerHTML = head('Pick a starting model', 'You don\'t build an AI from zero. You pick one that already understands language or numbers, then teach it your examples. All of these run on Huawei Ascend chips.') + `
-    <div class="ctx card">${d ? `${ic('db')}<span>Your data: <b>${esc(d.name)}</b> · ${esc(TASKS[dt])} · ${fmt(d.rows)} examples</span><a class="btn s ghost" href="#data">Change</a>` : `${ic('info')}<span>You haven't added data yet. You can look around, but you need data to train a model.</span><a class="btn s" href="#data">Add your data</a>`}</div>
-    <div class="hubbar"><div class="seg" id="hubt">${d ? `<button data-ht="fit" class="${hubTask === 'fit' ? 'on' : ''}">Works with your data <small>${MODELS.filter(m => fits(m, d)).length}</small></button>` : ''}<button data-ht="all" class="${hubTask === 'all' ? 'on' : ''}">All <small>${MODELS.length}</small></button>${Object.entries(TASKS).map(([k, l]) => `<button data-ht="${k}" class="${hubTask === k ? 'on' : ''}">${l} <small>${counts[k]}</small></button>`).join('')}</div>
+    <div class="ctx card">${d ? `${ic('db')}<span>Dataset: <b>${esc(d.name)}</b> · ${esc(TASKS[dt])} · ${fmt(d.rows)} examples</span><a class="btn s ghost" href="#data">Change</a>` : `${ic('info')}<span>You haven't added a dataset yet. You can look around, but you need one to train a model.</span><a class="btn s" href="#data">Add a dataset</a>`}</div>
+    <div class="hubbar"><div class="seg" id="hubt">${d ? `<button data-ht="fit" class="${hubTask === 'fit' ? 'on' : ''}">Works with your dataset <small>${MODELS.filter(m => fits(m, d)).length}</small></button>` : ''}<button data-ht="all" class="${hubTask === 'all' ? 'on' : ''}">All <small>${MODELS.length}</small></button>${Object.entries(TASKS).map(([k, l]) => `<button data-ht="${k}" class="${hubTask === k ? 'on' : ''}">${l} <small>${counts[k]}</small></button>`).join('')}</div>
       <label class="srch">${ic('search')}<input type="search" id="hubq" placeholder="Search by name or company" value="${esc(hubQ)}"></label></div>
     <div class="mgrid">${list.map(m => {
       const ok = fits(m, d), sel = m.id === st.modelSel, e = ok ? estimate(d, m) : null;
-      const why = m.soon ? 'Pictures come later, in the pilot' : !d ? 'Add your data first' : `Needs data for: ${TASKS[m.task].toLowerCase()}`;
+      const why = m.soon ? 'Pictures come later, in the pilot' : !d ? 'Add a dataset first' : `Needs data for: ${TASKS[m.task].toLowerCase()}`;
       return `<article class="mcard ${sel ? 'on' : ''} ${ok ? '' : 'dim'}"><div class="mtop"><span class="mav ${m.native ? 'hw' : ''}">${esc(m.org.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><div><h3>${esc(m.name)}</h3><span class="xs muted">${esc(m.org)} · ${esc(d && dt === 'textcls' && m.task === 'chat' ? 'LLM as classifier' : TASKS[m.task])}</span></div>${sel ? '<span class="pill p-ind sp2">Selected</span>' : ''}</div>
         <p class="sm muted mdesc">${esc(m.desc)}</p>
         <div class="mfacts"><span><small>Size</small>${esc(m.params)}</span><span><small>Type</small>${esc(m.arch)}</span><span><small>Speed to train</small>${m.task === 'chat' ? (m.pB >= 30 ? 'Slower' : 'Fast') : 'Very fast'}</span></div>
@@ -378,7 +379,7 @@
     const d = curDs(), m = curMd();
     if (!d || !fits(m, d)) {
       $('#v-train').innerHTML = (!verified() ? lockView('train', 'Finish signing up first.', 'signup', 'Go to sign up')
-        : `<div class="empty card pad">${ic('pulse')}<h2>${!d ? 'Add your data first' : 'Pick a model that fits your data'}</h2><p class="muted">${!d ? 'To train, you need your data and a starting model.' : `${esc(d.name)} is for: ${TASKS[A.taskOf(d.fmt)].toLowerCase()}. Pick a model that can do that.`}</p><a class="btn p" href="#${!d ? 'data' : 'model'}">${!d ? 'Add your data' : 'Pick a model'}</a></div>`) + jobsTable();
+        : `<div class="empty card pad">${ic('pulse')}<h2>${!d ? 'Add a dataset first' : 'Pick a model that fits your dataset'}</h2><p class="muted">${!d ? 'To train, you need a dataset and a starting model.' : `${esc(d.name)} is for: ${TASKS[A.taskOf(d.fmt)].toLowerCase()}. Pick a model that can do that.`}</p><a class="btn p" href="#${!d ? 'data' : 'model'}">${!d ? 'Add a dataset' : 'Pick a model'}</a></div>`) + jobsTable();
       return;
     }
     const c = cfgNow(), e = estimate(d, m, c), need = A.recSize(m, c.method), small = c.size < need;
@@ -563,12 +564,13 @@
     const mv = st.models.find(x => x.id === st.evalSel) || st.models[0]; st.evalSel = mv.id;
     const j = st.jobs.find(x => x.id === mv.jobId), M = mv.metrics, base = mdById(mv.base);
     const f = j && fitFor(j);
+    { const dd = dsById(mv.dsId), tg = dd?.map?.target, bin = M && M.labels && M.labels.length === 2 && M.labels.every(x => x === '0' || x === '1'); NL = l => bin && tg ? `${tg.replace(/_/g, ' ')}: ${l === '1' ? 'yes' : 'no'}` : l; }
     if (!st.evaluated) { st.evaluated = true; save(); sesMark('evaluate', 'done'); steps('evaluate'); }
     const delta = (a, b, pct) => { const d = a - b; return `<span class="dl ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : '−'}${pct ? fmt(Math.abs(d) * 100, 1) + ' pts' : fmt(Math.abs(d), 2)}</span>`; };
     const kpis = !M ? '' : M.kind === 'cls'
-      ? `<div class="k"><div class="l">Correct answers</div><div class="v num">${pctf(M.acc)}</div><div class="d">${delta(M.acc, M.baseAcc, 1)} <span class="muted">better than always guessing "${esc(Object.entries(M.per).sort((a, b) => b[1].n - a[1].n)[0][1].label)}"</span></div></div>
+      ? `<div class="k"><div class="l">Correct answers</div><div class="v num">${pctf(M.acc)}</div><div class="d">${delta(M.acc, M.baseAcc, 1)} <span class="muted">better than always guessing "${esc(NL(Object.entries(M.per).sort((a, b) => b[1].n - a[1].n)[0][1].label))}"</span></div></div>
          <div class="k"><div class="l">Fair score across categories (F1)</div><div class="v num">${Math.round(M.f1 * 100)}<small>/ 100</small></div><div class="d muted">also counts rare categories, ${M.labels.length} in total</div></div>
-         ${M.auc != null ? `<div class="k"><div class="l">Tells risky from safe (AUC)</div><div class="v num">${Math.round(M.auc * 100)}<small>/ 100</small></div><div class="d muted">50 = coin flip, 100 = perfect</div></div>` : `<div class="k"><div class="l">Hardest category</div><div class="v num sm2">${esc([...M.per].filter(x => x.n).sort((a, b) => a.f1 - b.f1)[0]?.label || '–')}</div><div class="d muted">score ${Math.round(([...M.per].filter(x => x.n).sort((a, b) => a.f1 - b.f1)[0]?.f1 || 0) * 100)} / 100</div></div>`}
+         ${M.auc != null ? `<div class="k"><div class="l">Tells risky from safe (AUC)</div><div class="v num">${Math.round(M.auc * 100)}<small>/ 100</small></div><div class="d muted">50 = coin flip, 100 = perfect</div></div>` : `<div class="k"><div class="l">Hardest category</div><div class="v num sm2">${esc(NL([...M.per].filter(x => x.n).sort((a, b) => a.f1 - b.f1)[0]?.label || '–'))}</div><div class="d muted">score ${Math.round(([...M.per].filter(x => x.n).sort((a, b) => a.f1 - b.f1)[0]?.f1 || 0) * 100)} / 100</div></div>`}
          <div class="k"><div class="l">Test examples</div><div class="v num">${fmt(M.nVal)}</div><div class="d muted">the model never saw these</div></div>`
       : `<div class="k"><div class="l">Matches the right answer</div><div class="v num">${Math.round(M.f1 * 100)}%</div><div class="d">${delta(M.f1, M.baseF1, 1)} <span class="muted">vs. ${Math.round(M.baseF1 * 100)}% before training</span></div></div>
          <div class="k"><div class="l">Nearly perfect answers</div><div class="v num">${pctf(M.exact)}</div><div class="d muted">at least 80% the same as the right answer</div></div>
@@ -585,13 +587,13 @@
   }
   function clsDetail(M) {
     const L = M.labels.slice(0, 10), mx = Math.max(1, ...M.M.flat());
-    const cm = `<div class="cm" style="grid-template-columns:minmax(90px,140px) repeat(${L.length},minmax(30px,1fr))"><span class="cmh xs muted">real ↓ guessed →</span>${L.map(l => `<span class="cmh xs" title="${esc(l)}">${esc(l.length > 10 ? l.slice(0, 9) + '…' : l)}</span>`).join('')}
-      ${L.map((a, i) => `<span class="cml xs" title="${esc(a)}">${esc(a)}</span>${L.map((b, k) => { const v = M.M[i][k]; return `<span class="cmc ${i === k ? 'd' : v ? 'x' : ''}" style="--a:${v / mx}" title="${esc(a)} → ${esc(b)}: ${v}">${v || ''}</span>`; }).join('')}`).join('')}</div>`;
+    const cm = `<div class="cm" style="grid-template-columns:minmax(90px,140px) repeat(${L.length},minmax(30px,1fr))"><span class="cmh xs muted">real ↓ guessed →</span>${L.map(l0 => { const l = NL(l0); return `<span class="cmh xs" title="${esc(l)}">${esc(l.length > 14 ? l.slice(0, 13) + '…' : l)}</span>`; }).join('')}
+      ${L.map((a, i) => `<span class="cml xs" title="${esc(NL(a))}">${esc(NL(a))}</span>${L.map((b, k) => { const v = M.M[i][k]; return `<span class="cmc ${i === k ? 'd' : v ? 'x' : ''}" style="--a:${v / mx}" title="${esc(a)} → ${esc(b)}: ${v}">${v || ''}</span>`; }).join('')}`).join('')}</div>`;
     const w = M.weights ? M.weights.filter(([n]) => n !== '(bias)').sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 8) : null, wm = w ? Math.max(...w.map(x => Math.abs(x[1]))) : 1;
     return `<div class="card"><div class="ch"><h2>Where it gets confused</h2><span class="sp"></span><span class="xs muted">blue = right, red = mixed up</span></div><div class="pad">${cm}${M.labels.length > 10 ? '<p class="xs muted">Showing the first 10 categories.</p>' : ''}</div></div>
-      <div class="card mt"><div class="ch"><h2>Score per category</h2></div><div class="tw"><table class="t"><thead><tr><th>Category</th><th class="r" title="Precision">When it says this, it's right</th><th class="r" title="Recall">Finds this category</th><th class="r" title="F1">Overall</th><th class="r">Test examples</th></tr></thead><tbody>${M.per.filter(x => x.n).map(x => `<tr><td>${esc(x.label)}</td><td class="r num">${Math.round(x.p * 100)}%</td><td class="r num">${Math.round(x.r * 100)}%</td><td class="r num"><b>${Math.round(x.f1 * 100)}</b></td><td class="r num">${x.n}</td></tr>`).join('')}</tbody></table></div></div>
-      ${w ? `<div class="card mt"><div class="ch"><h2>What matters most</h2><span class="sp"></span><span class="xs muted">red pushes toward "${esc(M.pos)}", green pushes away</span></div><div class="pad wbars">${w.map(([n, v]) => `<div><span title="${esc(n)}">${esc(n)}</span><i><b class="${v > 0 ? 'pos' : 'neg'}" style="width:${Math.abs(v) / wm * 50}%;${v > 0 ? 'left:50%' : `right:50%`}"></b></i><em class="num">${v > 0 ? '+' : '−'}${fmt(Math.abs(v), 2)}</em></div>`).join('')}</div></div>` : ''}
-      <div class="card mt"><div class="ch"><h2>Examples from the test</h2><span class="sp"></span><span class="xs muted">green = right, red = wrong</span></div><div class="tw"><table class="t wrap"><thead><tr><th>Input</th><th>Right answer</th><th>Model said</th></tr></thead><tbody>${M.samples.map(s => `<tr><td>${esc(String(s.in).slice(0, 140))}</td><td>${esc(s.y)}</td><td><span class="pill ${s.y === s.p ? 'p-ok' : 'p-err'}">${esc(s.p)}</span></td></tr>`).join('')}</tbody></table></div></div>`;
+      <div class="card mt"><div class="ch"><h2>Score per category</h2></div><div class="tw"><table class="t"><thead><tr><th>Category</th><th class="r" title="Precision">When it says this, it's right</th><th class="r" title="Recall">Finds this category</th><th class="r" title="F1">Overall</th><th class="r">Test examples</th></tr></thead><tbody>${M.per.filter(x => x.n).map(x => `<tr><td>${esc(NL(x.label))}</td><td class="r num">${Math.round(x.p * 100)}%</td><td class="r num">${Math.round(x.r * 100)}%</td><td class="r num"><b>${Math.round(x.f1 * 100)}</b></td><td class="r num">${x.n}</td></tr>`).join('')}</tbody></table></div></div>
+      ${w ? `<div class="card mt"><div class="ch"><h2>What matters most</h2><span class="sp"></span><span class="xs muted">red pushes toward "${esc(NL(M.pos))}", green pushes away</span></div><div class="pad wbars">${w.map(([n, v]) => `<div><span title="${esc(n)}">${esc(n)}</span><i><b class="${v > 0 ? 'pos' : 'neg'}" style="width:${Math.abs(v) / wm * 50}%;${v > 0 ? 'left:50%' : `right:50%`}"></b></i><em class="num">${v > 0 ? '+' : '−'}${fmt(Math.abs(v), 2)}</em></div>`).join('')}</div></div>` : ''}
+      <div class="card mt"><div class="ch"><h2>Examples from the test</h2><span class="sp"></span><span class="xs muted">green = right, red = wrong</span></div><div class="tw"><table class="t wrap"><thead><tr><th>Input</th><th>Right answer</th><th>Model said</th></tr></thead><tbody>${M.samples.map(s => `<tr><td>${esc(String(s.in).slice(0, 140))}</td><td>${esc(NL(s.y))}</td><td><span class="pill ${s.y === s.p ? 'p-ok' : 'p-err'}">${esc(NL(s.p))}</span></td></tr>`).join('')}</tbody></table></div></div>`;
   }
   function genDetail(M) {
     return `<div class="card"><div class="ch"><h2>Before and after training, on test questions</h2><span class="sp"></span><span class="xs muted">${M.samples.length} examples</span></div>
@@ -608,7 +610,7 @@
     const field = k => { const vals = rows.map(r => r.x[k]).filter(v => v !== '' && v != null); const num = vals.length && vals.every(A.numeric); if (num) { const s = vals.map(Number).sort((a, b) => a - b); return `<label class="fld">${esc(k)}<input type="number" name="${esc(k)}" value="${s[s.length >> 1]}" step="any"></label>`; } const c = {}; vals.forEach(v => c[v] = (c[v] || 0) + 1); const opts = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 12); return `<label class="fld">${esc(k)}<select name="${esc(k)}">${opts.map(([v]) => `<option>${esc(v)}</option>`).join('')}</select></label>`; };
     return head2 + `<form id="pf" class="pad"><div class="two">${feats.map(field).join('')}</div><div class="rowb"><button class="btn p s">Ask the model</button><button type="button" class="btn s ghost" data-act="rnd">Try a test example</button></div></form><div id="pres" class="pad" style="padding-top:0"></div>`;
   }
-  function probBars(pr, pos) { return `<div class="probs">${pr.slice(0, 5).map(([l, p], i) => `<div class="pb ${i ? '' : 'first'}"><span>${esc(l)}</span><i><b style="width:${p * 100}%;${pos && l === pos && p > .5 ? 'background:var(--err)' : ''}"></b></i><em class="num">${pctf(p)}</em></div>`).join('')}</div>`; }
+  function probBars(pr, pos) { return `<div class="probs">${pr.slice(0, 5).map(([l, p], i) => `<div class="pb ${i ? '' : 'first'}"><span>${esc(NL(l))}</span><i><b style="width:${p * 100}%;${pos && l === pos && p > .5 ? 'background:var(--err)' : ''}"></b></i><em class="num">${pctf(p)}</em></div>`).join('')}</div>`; }
   function bindPlay(mv, f) {
     const task = A.taskOf(mv.fmt), pf = $('#pf');
     const used = () => { st.usage.requests += 1; st.usage.hourly[new Date().getHours()] += 1; save(); };
@@ -631,7 +633,7 @@
     $('[data-act=rnd]', pf.parentElement)?.addEventListener('click', () => {
       const r = f.val[Math.floor(Math.random() * f.val.length)];
       if (task === 'textcls') pf.t.value = r.in; else Object.entries(r.x).forEach(([k, v]) => { const el = pf.elements[k]; if (el) el.value = v === '' ? el.value : v; });
-      run(); $('#pres').insertAdjacentHTML('afterbegin', `<p class="xs" style="margin:0 0 8px">Right answer for this example: <b>${esc(r.out)}</b></p>`);
+      run(); $('#pres').insertAdjacentHTML('afterbegin', `<p class="xs" style="margin:0 0 8px">Right answer for this example: <b>${esc(NL(r.out))}</b></p>`);
     });
   }
 
@@ -822,7 +824,7 @@
     if (a === 'undeploy') dlg(`<h2>Take the model offline?</h2><p class="sm muted">Apps using it will stop getting answers. The model itself is kept, so you can put it online again.</p><div class="dlgb"><button class="btn" value="cancel" formnovalidate>Keep it online</button><button class="btn p danger" value="ok">Take offline</button></div>`, () => { st.endpoint = null; st.usage.log.unshift({ t: clock(), kind: 'warn', title: 'Model taken offline', sub: 'you no longer pay for questions' }); save(); rDeploy(); chrome(); });
     if (a === 'traffic') { const n = +D.n, h = new Date().getHours(); st.usage.requests += n; for (let i = 0; i < 6; i++) st.usage.hourly[(h - i + 24) % 24] += Math.round(n * [.35, .22, .16, .12, .09, .06][i]); budgetAlert(); save(); toast(`${fmt(n)} pretend questions added`); rDeploy(); }
     if (a === 'budget') dlg(`<h2>Monthly spending limit</h2><label class="fld">Limit (CNY)<input type="number" name="b" min="1000" step="1000" value="${st.budget}" required></label><p class="xs muted">We warn you at 50%, 80% and 100%. Trainings that would go over the limit can't start.</p><div class="dlgb"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn p" value="ok">Save</button></div>`, d => { st.budget = Math.max(1000, +d.b || 20000); st.usage.log = st.usage.log.filter(x => !/budget/i.test(x.title)); budgetAlert(); save(); rMonitor(); });
-    if (a === 'reset') dlg(`<h2>Restart the demo?</h2><p class="sm muted">Clears your data files, trainings, models and the online model in this browser. Interview sessions are kept.</p><div class="dlgb"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn p" value="ok">Restart</button></div>`, () => { stopLoop(); resetAll(); toast('Demo restarted'); location.hash = 'signup'; show(); });
+    if (a === 'reset') dlg(`<h2>Restart the demo?</h2><p class="sm muted">Clears your datasets, trainings, models and the online model in this browser. Interview sessions are kept.</p><div class="dlgb"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn p" value="ok">Restart</button></div>`, () => { stopLoop(); resetAll(); toast('Demo restarted'); location.hash = 'signup'; show(); });
     if (a === 'endses') endSession();
   });
   document.addEventListener('change', e => {
