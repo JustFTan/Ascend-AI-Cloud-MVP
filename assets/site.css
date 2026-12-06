@@ -50,3 +50,8 @@ main{max-width:1200px;margin:0 auto;padding:0 32px}
 .foot2 div{display:flex;align-items:center;gap:8px;color:var(--ink)}.foot2 p{margin:0;max-width:90ch}
 @media(max-width:980px){.hero{grid-template-columns:1fr;gap:32px;padding-top:40px}.trio,.vgrid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow li{border-right:0;border-bottom:1px solid var(--line)}.calc{grid-template-columns:1fr}.cin{border-right:0;border-bottom:1px solid var(--line)}.nav nav{display:none}}
 @media(max-width:600px){main{padding:0 16px}.nav{padding:10px 16px;gap:8px}.nav .btn:not(.p){display:none}.fact{flex-direction:column;align-items:flex-start}.hstat b{font-size:18px}}
+.flow.seven{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+.flow.seven li{background:var(--surface);border-right:0}
+@media(max-width:1000px){.flow.seven{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.flow.seven{grid-template-columns:minmax(0,1fr)}}
+.flow.seven li.cta{counter-increment:none;background:var(--indw)}.flow.seven li.cta::before{display:none}.flow.seven li.cta .btn{justify-self:start;margin-top:4px}

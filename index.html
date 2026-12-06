@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ascend AI Cloud · Self-service AI cluster MVP</title>
+<title>Ascend AI Cloud · Fine-tune AI models on Ascend clusters</title>
 <meta name="description" content="MVP of the Ascend AI Cluster Cloud Service: Ascend-based AI clusters you can order yourself and pay for by the hour. A DX Roadmap Step 3 project by Justin Fairman Tan.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23c7000b'/%3E%3Cpath d='M7 19 13 6l6 13M9.6 14h6.8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=3">
-<link rel="stylesheet" href="assets/app.css?v=3">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/base.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body class="site">
 <header class="nav">
@@ -25,8 +25,8 @@
 <section class="hero">
   <div class="hcopy">
     <p class="kick"><span class="pill p-warn">MVP</span> DX Roadmap Step 3 venture · simulated data</p>
-    <h1>AI clusters ready in 10 minutes. Pay by the card-hour.</h1>
-    <p class="hl">Ascend AI Cloud gives enterprise AI teams self-service access to Ascend chip clusters: sign up, pick a size, train a model, then serve it as an API. No data center to build, no waiting for imported GPUs.</p>
+    <h1>Bring your data. Fine-tune a model on Ascend. Pay by the card-hour.</h1>
+    <p class="hl">Ascend AI Cloud gives enterprise AI teams a self-service path from a raw dataset to a live API: upload and check your data, pick a base model such as openPangu, Qwen3 or XLM-RoBERTa, fine-tune on Ascend cards, evaluate, then deploy. No data center to build, no waiting for imported GPUs.</p>
     <div class="cta"><a class="btn p" href="app.html">Try the MVP console</a><a class="btn" href="#pilot">Join the March 2027 pilot</a></div>
     <p class="xs muted">A concept proposed by Justin Fairman Tan. Not an official Huawei product or website.</p>
   </div>
@@ -48,13 +48,16 @@
 </section>
 
 <section class="band" id="how">
-  <div class="bhead"><h2>How it works: five self-service steps</h2><p class="muted">Each step in the MVP console tests one assumption about customers.</p></div>
-  <ol class="flow">
+  <div class="bhead"><h2>How it works: seven self-service steps</h2><p class="muted">Each step in the MVP console tests one assumption about customers.</p></div>
+  <ol class="flow seven">
     <li><b>Sign up</b><span>Verify the work email, company documents, end-use statement and payment.</span><em>Test: will they sign up without sales?</em></li>
-    <li><b>Choose a cluster</b><span>16, 64 or 384 cards, with a cost estimate before ordering.</span><em>Test: cloud over building their own?</em></li>
-    <li><b>Train a model</b><span>Training with checkpoints and automatic recovery when a node fails.</span><em>Test: do they trust cluster reliability?</em></li>
-    <li><b>Deploy</b><span>The model becomes an API endpoint with auto-scaling.</span><em>Test: is model-to-production fast enough?</em></li>
-    <li><b>Monitor</b><span>Bill, budget limit and alerts in one place.</span><em>Test: will they pay per card-hour?</em></li>
+    <li><b>Upload a dataset</b><span>CSV, JSONL or JSON, checked for format, duplicates, label balance and personal data.</span><em>Test: can they bring their own data?</em></li>
+    <li><b>Pick a base model</b><span>Language, classification and tabular models, filtered to what fits the data.</span><em>Test: is the catalog enough?</em></li>
+    <li><b>Fine-tune</b><span>LoRA, full or DPO, recommended hyperparameters, 8 to 384 cards, automatic recovery.</span><em>Test: cloud over their own cluster?</em></li>
+    <li><b>Evaluate</b><span>Metrics on a held-out split, confusion matrix, side-by-side answers and a playground.</span><em>Test: do they trust the result?</em></li>
+    <li><b>Deploy</b><span>An HTTPS endpoint with API keys, auto-scaling and code samples.</span><em>Test: is model-to-production fast enough?</em></li>
+    <li><b>Monitor</b><span>Bill, budget alerts and request volume in one place.</span><em>Test: will they pay per card-hour?</em></li>
+    <li class="cta"><b>Try all seven steps</b><span>Use a sample dataset or your own CSV or JSONL file. Everything runs in your browser.</span><a class="btn p" href="app.html">Open the console</a></li>
   </ol>
 </section>
 
@@ -71,7 +74,7 @@
       <div class="row"><span class="muted">Storage and transfer (4%)</span><span class="num" id="o2"></span></div>
       <div class="row"><span class="muted" id="l3"></span><span class="num" id="o3"></span></div>
       <div class="row tot"><span>Estimated total</span><span class="num" id="o4"></span></div>
-      <a class="btn p w" href="app.html#cluster" style="margin-top:12px">Try ordering in the console</a>
+      <a class="btn p w" href="app.html#train" style="margin-top:12px">Try ordering in the console</a>
     </div>
   </div>
 </section>
@@ -79,7 +82,7 @@
 <section class="band" id="validation">
   <div class="bhead"><h2>What we are validating</h2><p class="muted">This MVP is used to test the prototype with 10 prospective enterprise customers (January 2027), before the 64-card functional MVP pilot (March 2027).</p></div>
   <div class="vgrid">
-    <div class="card pad"><h3>Three assumptions</h3><ol class="asm"><li>Enterprises prefer a cloud cluster to building their own.</li><li>PyTorch support is enough to move existing workloads.</li><li>Customers are willing to pay per card-hour.</li></ol></div>
+    <div class="card pad"><h3>Three assumptions</h3><ol class="asm"><li>Enterprises prefer a cloud cluster to building their own.</li><li>Teams can upload and prepare their own data without help.</li><li>Customers are willing to pay per card-hour.</li></ol></div>
     <div class="card pad"><h3>Pilot pass criteria</h3><ul class="crit"><li><b class="num">≥ 3</b> pilot customers willing to pay</li><li><b class="num">≥ 60%</b> cluster utilization</li><li><b class="num">&lt; 30 min</b> automatic recovery of training jobs</li></ul><a class="btn w" href="validation.html">See validation session results</a></div>
   </div>
 </section>
@@ -102,7 +105,7 @@
   <div><span class="logo"></span><b>Ascend AI Cloud</b></div>
   <p>MVP for Step 3, <i>Validate New Ventures</i>, of the Huawei DX Roadmap (David L. Rogers' framework). Built by Justin Fairman Tan (201012520008). A concept proposed by the author, not an official Huawei product, price list or website. Ascend, CANN, MindSpore and Pangu are Huawei technologies.</p>
 </footer>
-<script src="assets/core.js?v=3"></script>
-<script src="assets/landing.js?v=3"></script>
+<script src="assets/core.js?v=4"></script>
+<script src="assets/landing.js?v=4"></script>
 </body>
 </html>

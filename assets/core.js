@@ -17,28 +17,20 @@
 
   /* example prices for customer interviews, not an official price list */
   const PRICE = { cardHour: 8.3, storageRate: 0.04, per1kReq: 0.42 };
-  const SIZES = [
-    { id: 's', name: 'Small', cards: 16, fit: 'Experiments and small-model fine-tuning' },
-    { id: 'm', name: 'Medium', cards: 64, fit: 'Mid-size fine-tuning, routine training' },
-    { id: 'l', name: 'Large', cards: 384, fit: 'Large-model training in one supernode' }
-  ];
-  const TEMPLATES = [
-    { id: 'credit', name: 'Credit risk model', kind: 'Tabular classification', cardHours: 730, fw: 'MindSpore', dataset: 'obs://your-data/loan-applications' },
-    { id: 'intent', name: 'Customer intent classifier', kind: 'Text, Pangu fine-tune', cardHours: 1240, fw: 'Pangu fine-tune', dataset: 'obs://your-data/support-chats' }
-  ];
-
   const DEFAULT = {
     org: { name: '', industry: '', email: '', region: 'China, Guiyang' },
     ver: { email: false, docs: false, enduse: false, pay: '' },
-    cluster: { size: 1, fw: 'MindSpore', template: 'credit', dataset: TEMPLATES[0].dataset, budget: 20000, created: false },
-    job: null,
-    endpoint: null,
-    usage: { cardHours: 0, requests: 0, log: [] }
+    datasets: [], dsSel: null, modelSel: null,
+    cfg: null, budget: 20000,
+    jobs: [], jobOpen: null,
+    models: [], evalSel: null,
+    endpoint: null, keys: [],
+    usage: { cardHours: 0, requests: 0, errors: 0, hourly: Array(24).fill(0), log: [] }
   };
   const S = {
-    get() { return Object.assign(structuredClone(DEFAULT), store.get('aac.en.state', {})); },
-    save(s) { store.set('aac.en.state', s); },
-    reset() { store.del('aac.en.state'); }
+    get() { return Object.assign(structuredClone(DEFAULT), store.get('aac.en.v2', {})); },
+    save(s) { store.set('aac.en.v2', s); },
+    reset() { store.del('aac.en.v2'); }
   };
 
   /* validation sessions: one per interview participant */
@@ -61,5 +53,5 @@
   const download = (name, text, type = 'text/csv') => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
   const csv = rows => rows.map(r => r.map(v => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n');
 
-  window.AAC = { $, $$, fmt, esc, uid, store, PRICE, SIZES, TEMPLATES, S, V, toast, logo, download, csv };
+  window.AAC = { $, $$, fmt, esc, uid, store, PRICE, S, V, toast, logo, download, csv };
 })();
