@@ -39,13 +39,13 @@
     { id: 'vit-b16', name: 'ViT-B/16', org: 'Google', task: 'vision', params: '86M', pB: 0.086, arch: 'Transformer', license: 'Apache 2.0', methods: ['Full'], fw: 'PyTorch + torch_npu', tps: 0, soon: true,
       desc: 'Vision transformer for image classification. Image datasets come in the pilot.' }
   ];
-  const TASKS = { chat: 'Chat and text generation', textcls: 'Text classification', tabular: 'Tabular prediction', vision: 'Image classification' };
-  const FORMATS = { chat: 'Conversational (messages)', instruction: 'Instruction (prompt → response)', preference: 'Preference (chosen vs rejected)', textcls: 'Text + label', tabular: 'Table with a target column' };
+  const TASKS = { chat: 'Chat and writing answers', textcls: 'Sorting text into categories', tabular: 'Predicting from a table', vision: 'Recognizing pictures' };
+  const FORMATS = { chat: 'Chat conversations', instruction: 'Questions and answers', preference: 'Good vs bad answers', textcls: 'Text with categories', tabular: 'Table of facts and results' };
   const SIZES = [
-    { id: 0, name: '1 node', cards: 8, fit: 'LoRA on models up to 9B, classifiers' },
-    { id: 1, name: 'Small', cards: 16, fit: 'Full fine-tuning of 7–9B, LoRA on 32B' },
-    { id: 2, name: 'Medium', cards: 64, fit: 'Full fine-tuning of 32B, LoRA on 72B MoE' },
-    { id: 3, name: 'Supernode', cards: 384, fit: 'Full fine-tuning of 72B and larger' }
+    { id: 0, name: '1 node', cards: 8, fit: 'Enough for most small and medium models' },
+    { id: 1, name: 'Small', cards: 16, fit: 'Faster, or bigger models' },
+    { id: 2, name: 'Medium', cards: 64, fit: 'Large models like Pangu Pro MoE' },
+    { id: 3, name: 'Supernode', cards: 384, fit: 'The biggest models, full training' }
   ];
   function recSize(m, method) {
     if (!m || m.task !== 'chat') return 0;
@@ -118,14 +118,14 @@
     let fmt = null;
     objs.forEach((o, i) => {
       const ln = lineNo ? lineNo[i] : i + 1;
-      if (!o || typeof o !== 'object') { errs.push(`Line ${ln}: not a JSON object`); return; }
+      if (!o || typeof o !== 'object') { errs.push(`Line ${ln}: this line is not in the right format`); return; }
       let kind = null, e = null;
       if (Array.isArray(o.messages)) {
         kind = 'chat';
         const ms = o.messages;
-        if (!ms.length || ms.some(m => !m || typeof m.content !== 'string' || !['system', 'user', 'assistant'].includes(m.role))) { errs.push(`Line ${ln}: each message needs a role (system, user or assistant) and text content`); return; }
+        if (!ms.length || ms.some(m => !m || typeof m.content !== 'string' || !['system', 'user', 'assistant'].includes(m.role))) { errs.push(`Line ${ln}: a message is missing who said it (user or assistant) or the text`); return; }
         const lastA = [...ms].reverse().find(m => m.role === 'assistant');
-        if (!lastA) { errs.push(`Line ${ln}: no assistant reply to learn from`); return; }
+        if (!lastA) { errs.push(`Line ${ln}: there is a question but no answer to learn from`); return; }
         const sys = ms.find(m => m.role === 'system');
         e = { in: lastUser(ms.slice(0, ms.lastIndexOf(lastA))), out: lastA.content, sys: sys ? sys.content : '', turns: ms.length };
       } else if ('chosen' in o && 'rejected' in o) {
@@ -139,9 +139,9 @@
         e = { in: String(p ?? ''), out: String(o.completion ?? o.output ?? o.response ?? '') };
       } else if ('text' in o && 'label' in o) {
         kind = 'textcls'; e = { in: String(o.text ?? ''), out: String(o.label ?? '') };
-      } else { errs.push(`Line ${ln}: fields not recognized (expected messages, prompt/completion, instruction/output, chosen/rejected, or text/label)`); return; }
+      } else { errs.push(`Line ${ln}: we don't recognize this layout. See "What should my file look like?" below`); return; }
       if (!fmt) fmt = kind;
-      if (kind !== fmt) { errs.push(`Line ${ln}: ${FORMATS[kind]} mixed into a ${FORMATS[fmt]} file`); return; }
+      if (kind !== fmt) { errs.push(`Line ${ln}: a different kind of example (${FORMATS[kind].toLowerCase()}) is mixed into this file`); return; }
       ex.push(e);
     });
     return { ex, errs, fmt };
@@ -184,27 +184,27 @@
     if (isCls) ex.forEach(e => { const l = String(e.out).trim(); if (l) labels[l] = (labels[l] || 0) + 1; });
     const pii = scanPII(ex);
     (extra.errs || []).slice(0, 4).forEach(m => issues.push({ lvl: 'err', msg: m }));
-    if ((extra.errs || []).length > 4) issues.push({ lvl: 'err', msg: `…and ${extra.errs.length - 4} more lines with errors. They will be skipped.` });
-    if (extra.bad) issues.push({ lvl: 'warn', msg: `${extra.bad} rows have a different number of columns than the header` });
-    if (ex.length < 10) issues.push({ lvl: 'err', msg: `Only ${ex.length} usable examples. At least 10 are needed to train, and 100 or more is recommended.` });
-    else if (ex.length < 100) issues.push({ lvl: 'warn', msg: `${ex.length} examples. Fine for a quick test; 100 or more usually gives better results.` });
-    if (empty) issues.push({ lvl: 'warn', msg: `${empty} examples have an empty input or output and will be skipped` });
-    if (dup) issues.push({ lvl: 'warn', msg: `${dup} exact duplicates found. They will be removed before training.` });
+    if ((extra.errs || []).length > 4) issues.push({ lvl: 'err', msg: `…and ${extra.errs.length - 4} more broken lines. They will be skipped.` });
+    if (extra.bad) issues.push({ lvl: 'warn', msg: `${extra.bad} rows have more or fewer columns than the first row. Check for stray commas.` });
+    if (ex.length < 10) issues.push({ lvl: 'err', msg: `Only ${ex.length} usable examples. You need at least 10, and 100 or more works much better.` });
+    else if (ex.length < 100) issues.push({ lvl: 'warn', msg: `${ex.length} examples. Fine for a quick try, but 100 or more usually works much better.` });
+    if (empty) issues.push({ lvl: 'warn', msg: `${empty} examples are half empty and will be skipped` });
+    if (dup) issues.push({ lvl: 'warn', msg: `${dup} examples appear twice. The copies will be removed.` });
     if (isCls) {
       const ls = Object.entries(labels).sort((a, b) => b[1] - a[1]);
-      if (ls.length < 2) issues.push({ lvl: 'err', msg: 'The target column has fewer than 2 distinct values, so there is nothing to predict' });
-      else if (ls.length > 50) issues.push({ lvl: 'warn', msg: `${ls.length} distinct labels. Check that the right column is set as the target.` });
+      if (ls.length < 2) issues.push({ lvl: 'err', msg: 'The result column has only one value, so there is nothing to learn. Pick another column.' });
+      else if (ls.length > 50) issues.push({ lvl: 'warn', msg: `${ls.length} different categories. Check that you picked the right result column.` });
       const few = ls.filter(([, n]) => n < 5);
-      if (few.length) issues.push({ lvl: 'warn', msg: `${few.length} label${few.length > 1 ? 's have' : ' has'} fewer than 5 examples: ${few.slice(0, 3).map(([l]) => l).join(', ')}` });
-      if (ls.length >= 2 && ls.at(-1)[1] / ls[0][1] < .1) issues.push({ lvl: 'warn', msg: `Imbalanced labels: "${ls[0][0]}" has ${ls[0][1]} examples, "${ls.at(-1)[0]}" only ${ls.at(-1)[1]}` });
+      if (few.length) issues.push({ lvl: 'warn', msg: `${few.length} categor${few.length > 1 ? 'ies have' : 'y has'} fewer than 5 examples, so the AI will learn ${few.length > 1 ? 'them' : 'it'} poorly: ${few.slice(0, 3).map(([l]) => l).join(', ')}` });
+      if (ls.length >= 2 && ls.at(-1)[1] / ls[0][1] < .1) issues.push({ lvl: 'warn', msg: `Uneven categories: "${ls[0][0]}" has ${ls[0][1]} examples but "${ls.at(-1)[0]}" only ${ls.at(-1)[1]}. Add more of the small one if you can.` });
     }
     if (fmt === 'tabular' && extra.cols) {
-      extra.cols.filter(c => c.missing > 0 && extra.features.includes(c.name)).slice(0, 3).forEach(c => issues.push({ lvl: 'info', msg: `Column "${c.name}" has ${c.missing} missing values. They will be filled with the median or most common value.` }));
-      extra.cols.filter(c => c.uniq === 1 && extra.features.includes(c.name)).forEach(c => issues.push({ lvl: 'warn', msg: `Column "${c.name}" has the same value in every row and adds nothing` }));
+      extra.cols.filter(c => c.missing > 0 && extra.features.includes(c.name)).slice(0, 3).forEach(c => issues.push({ lvl: 'info', msg: `Column "${c.name}" has ${c.missing} empty cells. We'll fill them with a typical value.` }));
+      extra.cols.filter(c => c.uniq === 1 && extra.features.includes(c.name)).forEach(c => issues.push({ lvl: 'warn', msg: `Column "${c.name}" is the same in every row, so it doesn't help` }));
     }
     const piiN = Object.values(pii).reduce((a, b) => a + b, 0);
-    if (piiN) issues.push({ lvl: 'warn', pii: true, msg: `Possible personal data: ${PII.filter(([k]) => pii[k]).map(([k, l]) => `${pii[k]} ${l}`).join(', ')}. Mask it before training.` });
-    if (!issues.some(i => i.lvl !== 'info')) issues.unshift({ lvl: 'ok', msg: 'No problems found. The dataset is ready to train.' });
+    if (piiN) issues.push({ lvl: 'warn', pii: true, msg: `Private information found: ${PII.filter(([k]) => pii[k]).map(([k, l]) => `${pii[k]} ${l}`).join(', ')}. Hide it before training.` });
+    if (!issues.some(i => i.lvl !== 'info')) issues.unshift({ lvl: 'ok', msg: 'Looks good. This data is ready to use.' });
     return { rows: ex.length, empty, dup, avgTok, p95Tok, maxTok, labels, pii, issues, ready: ex.length >= 10 && !(isCls && Object.keys(labels).length < 2) };
   }
   function clean(ex) {
@@ -215,8 +215,8 @@
   /* ---------- read a file ---------- */
   async function readFile(file) {
     const name = file.name, ext = (name.split('.').pop() || '').toLowerCase();
-    if (['parquet', 'zip', 'xlsx', 'xls'].includes(ext)) return { error: `.${ext} files are supported in the full service. In this MVP, upload CSV, JSONL or JSON.` };
-    if (file.size > 60 * 1024 * 1024) return { error: 'This MVP reads files up to 60 MB in the browser. The full service imports from OBS with no practical limit.' };
+    if (['parquet', 'zip', 'xlsx', 'xls'].includes(ext)) return { error: `.${ext} files will work in the full service. In this demo, please save your file as CSV (from Excel: File → Save As → CSV), JSONL or JSON.` };
+    if (file.size > 60 * 1024 * 1024) return { error: 'This demo reads files up to 60 MB. The full service has no practical size limit.' };
     const text = await file.text();
     return parseText(text, name, file.size);
   }
@@ -232,13 +232,13 @@
       return { name, size, kind: 'json', fmt: r.fmt || 'chat', ex: r.ex, errs: [...errs, ...r.errs].sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5))), total: objs.length + errs.length };
     }
     if (ext === 'json' || t[0] === '[') {
-      let arr; try { arr = JSON.parse(t); } catch { return { error: 'The JSON file could not be read. Check that it is one array of objects, or use JSONL (one object per line).' }; }
+      let arr; try { arr = JSON.parse(t); } catch { return { error: 'We couldn\'t read this JSON file. It may be damaged. Try saving it as JSONL (one example per line) or CSV.' }; }
       if (!Array.isArray(arr)) arr = arr.data || arr.examples || [arr];
       const r = fromJson(arr);
       return { name, size, kind: 'json', fmt: r.fmt || 'chat', ex: r.ex, errs: r.errs, total: arr.length };
     }
     const c = parseCSV(text);
-    if (c.head.length < 2) return { error: 'The table needs at least two columns: an input and a target.' };
+    if (c.head.length < 2) return { error: 'The table needs at least two columns: what the AI looks at, and the answer.' };
     const map = guessMap(c.head, c.rows);
     return { name, size, kind: 'table', head: c.head, raw: c.rows, bad: c.bad, cols: profileCols(c.head, c.rows), map, total: c.rows.length };
   }
@@ -321,9 +321,9 @@
     return lines.join('\n') + '\n';
   }
   const SAMPLES = [
-    { id: 'intents', file: 'support-intents.csv', title: 'Customer support intents', task: 'textcls', sub: 'CSV · 529 messages · 6 labels', make: sampleIntents },
-    { id: 'loans', file: 'loan-applications.csv', title: 'Loan applications', task: 'tabular', sub: 'CSV · 1,200 rows · default yes/no', make: sampleLoans },
-    { id: 'helpdesk', file: 'it-helpdesk-chat.jsonl', title: 'IT and HR helpdesk chats', task: 'chat', sub: 'JSONL · 302 lines, 2 broken', make: sampleChat }
+    { id: 'intents', file: 'support-intents.csv', title: 'Customer messages by topic', task: 'textcls', sub: 'CSV · 529 messages · 6 topics', make: sampleIntents },
+    { id: 'loans', file: 'loan-applications.csv', title: 'Loan applications', task: 'tabular', sub: 'CSV · 1,200 loans · paid back or not', make: sampleLoans },
+    { id: 'helpdesk', file: 'it-helpdesk-chat.jsonl', title: 'Office helpdesk chats', task: 'chat', sub: 'JSONL · 302 chats, 2 broken', make: sampleChat }
   ];
 
   /* ---------- split ---------- */
@@ -381,7 +381,7 @@
       return best < 0 ? { out: '', sim: 0, src: null } : { out: train[best].out, sim: bs, src: train[best] };
     } };
   }
-  const GENERIC = 'Thanks for your question. I am a general assistant and do not have your organization\'s policies, so please check your internal documentation or contact the relevant team.';
+  const GENERIC = 'Thanks for your question. I am a general assistant and do not know your organization\'s rules, so please check your internal documents or contact the right team.';
   function tokF1(a, b) {
     const x = words(a), y = words(b); if (!x.length || !y.length) return 0;
     const c = {}; y.forEach(w => c[w] = (c[w] || 0) + 1); let o = 0; x.forEach(w => { if (c[w]) { o++; c[w]--; } });

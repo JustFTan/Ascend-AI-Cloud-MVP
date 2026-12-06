@@ -237,3 +237,4 @@ details.adv summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--
 #tf textarea{font-size:12.5px}
 .mnav a{flex:none}
 @media(max-width:860px){.crumb .stepno{display:none}}
+#advset{margin:0;border:0;padding:0}#advset summary{margin:0;font-size:14px}#advset[open] summary{margin-bottom:14px}
