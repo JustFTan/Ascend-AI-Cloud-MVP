@@ -1,4 +1,4 @@
-/* Ascend AI Cloud MVP: shared helpers, state store, and validation-session store.
+/* Enterprise AI Studio MVP: shared helpers, state store, and validation-session store.
    Everything runs in the browser; data is kept in localStorage on this device only. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);

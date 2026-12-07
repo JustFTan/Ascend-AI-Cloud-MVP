@@ -94,9 +94,9 @@
     if (a === 'exp') {
       const rows = [['id', 'participant', 'organization', 'role', 'segment', 'started', 'duration_min', 'steps_completed', ...STEPS.flatMap(([k]) => [k + '_min', k + '_clarity', k + '_unaided']), 'willing_to_pay', 'fair_price_cny', 'join_pilot', 'notes', 'sample_data']];
       V.all().forEach(s => rows.push([s.id, s.participant, s.company, s.role, s.segment, new Date(s.started).toISOString(), s.finished ? Math.round((s.finished - s.started) / 60000) : '', STEPS.filter(([k]) => s.steps[k]?.done).length, ...STEPS.flatMap(([k]) => { const x = s.steps[k] || {}; return [x.done && x.enter ? Math.round((x.done - x.enter) / 60000) : '', x.clarity || '', x.unaided || '']; }), s.wtp, s.price, s.pilot || '', s.notes, s.sim ? 'yes' : 'no']));
-      download('ascend-ai-cloud-validation-sessions.csv', csv(rows));
+      download('enterprise-ai-studio-interview-sessions.csv', csv(rows));
     }
-    if (a === 'expl') download('ascend-ai-cloud-pilot-interest.csv', csv([['time', 'organization', 'email', 'segment', 'cards', 'workload'], ...V.leads().map(l => [new Date(l.at).toISOString(), l.org, l.email, l.segment, l.cards, l.use])]));
+    if (a === 'expl') download('enterprise-ai-studio-pilot-interest.csv', csv([['time', 'organization', 'email', 'segment', 'cards', 'workload'], ...V.leads().map(l => [new Date(l.at).toISOString(), l.org, l.email, l.segment, l.cards, l.use])]));
     render();
   });
   render();

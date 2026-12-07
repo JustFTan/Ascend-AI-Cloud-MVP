@@ -1,4 +1,4 @@
-/* Ascend AI Cloud MVP console.
+/* Enterprise AI Studio MVP console.
    Journey: sign up → dataset → base model → fine-tune → evaluate → deploy → monitor.
    The cluster, timings and prices are simulated. Datasets are parsed in the browser, and a lightweight
    model trained on them (naive Bayes, logistic regression or nearest-example retrieval) stands in for the
@@ -645,7 +645,7 @@
     if (!unlocked('deploy')) { $('#v-deploy').innerHTML = lockView('deploy', 'Train a model first. Then you can put it online here.', 'train', 'Go to training'); return; }
     const e = st.endpoint, mv = st.models.find(x => x.id === (e ? e.mvId : st.deploySel)) || st.models[0];
     const task = A.taskOf(mv.fmt), slugO = slug(st.org.name || 'org');
-    const url = e ? e.url : `https://${slugO}.infer.ascend-ai-cloud.example/v1/${slug(mv.name)}`;
+    const url = e ? e.url : `https://${slugO}.infer.enterprise-ai-studio.example/v1/${slug(mv.name)}`;
     const lat = { chat: [380, 920], textcls: [12, 28], tabular: [6, 14] }[task];
     if (!e) {
       $('#v-deploy').innerHTML = head('Put your model online', 'Give your model a secure web address. Your apps, website or chatbot send it a question and get the answer back in a fraction of a second.') + `
@@ -756,7 +756,7 @@
     $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
     $$('.rail a.n,.mnav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
     const i = ST.findIndex(s => s[0] === v);
-    $('#crumb').innerHTML = `${esc(st.org.name || 'Ascend AI Cloud')} / <b>${TITLE[v]}</b> <span class="stepno">step ${i + 1} of ${ST.length}</span>`;
+    $('#crumb').innerHTML = `${esc(st.org.name || 'Enterprise AI Studio')} / <b>${TITLE[v]}</b> <span class="stepno">step ${i + 1} of ${ST.length}</span>`;
     R[v](); chrome(); rSes(); window.scrollTo(0, 0);
     if (unlocked(v)) sesMark(v, 'enter');
     if (v === 'monitor' && unlocked(v)) sesMark('monitor', 'done');
@@ -809,7 +809,7 @@
     if (a === 'publish') {
       const mv = st.models.find(x => x.id === ($('#dsel')?.value || st.deploySel)) || st.models[0];
       const inst = [1, 2, 4][st.dInst ?? (A.taskOf(mv.fmt) === 'chat' ? 1 : 0)];
-      st.endpoint = { name: $('#dname').value.trim() || slug(mv.name), mvId: mv.id, url: `https://${slug(st.org.name || 'org')}.infer.ascend-ai-cloud.example/v1/${slug($('#dname').value || mv.name)}`, inst, min: +($('#rmin .on')?.dataset.rmin ?? 1), max: +($('#rmax .on')?.dataset.rmax || 8), auto: $('#as').checked, safe: !!$('#safe')?.checked, logs: $('#logq').checked, at: Date.now() };
+      st.endpoint = { name: $('#dname').value.trim() || slug(mv.name), mvId: mv.id, url: `https://${slug(st.org.name || 'org')}.infer.enterprise-ai-studio.example/v1/${slug($('#dname').value || mv.name)}`, inst, min: +($('#rmin .on')?.dataset.rmin ?? 1), max: +($('#rmax .on')?.dataset.rmax || 8), auto: $('#as').checked, safe: !!$('#safe')?.checked, logs: $('#logq').checked, at: Date.now() };
       if (!st.keys.some(k => !k.revoked)) st.keys.push({ id: uid('k-'), name: 'default', key: 'aac-live-' + uid() + uid() + uid(), at: Date.now() });
       st.usage.log.unshift({ t: clock(), kind: 'ok', title: 'Model put online', sub: `${mv.name} v${mv.ver}` });
       save(); sesMark('deploy', 'done'); toast('Your model is online. We made a first access key for you'); rDeploy(); chrome();

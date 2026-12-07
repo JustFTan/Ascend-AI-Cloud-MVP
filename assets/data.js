@@ -1,4 +1,4 @@
-/* Ascend AI Cloud MVP: dataset parsing and validation, model catalog, sample datasets,
+/* Enterprise AI Studio MVP: dataset parsing and validation, model catalog, sample datasets,
    and the lightweight in-browser models that stand in for real Ascend training.
    Nothing here leaves the browser. */
 (function () {

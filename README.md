@@ -1,8 +1,8 @@
-# Ascend AI Cloud: MVP
+# Enterprise AI Studio: MVP
 
 **Live demo:** https://justftan.github.io/Ascend-AI-Cloud-MVP/
 
-MVP of the **Ascend AI Cluster Cloud Service** venture, from **Step 3: Validate New Ventures** of the *Huawei Digital Transformation Roadmap* (David L. Rogers' framework, *The Digital Transformation Roadmap*).
+MVP of **Enterprise AI Studio**, a self-service AI training service on Huawei Ascend clusters. It is the venture proposed in **Step 3: Validate New Ventures** of the *Huawei Digital Transformation Roadmap* (David L. Rogers' framework, *The Digital Transformation Roadmap*).
 
 Built by **Justin Fairman Tan** (201012520008).
 

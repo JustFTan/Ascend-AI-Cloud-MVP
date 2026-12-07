@@ -271,3 +271,4 @@ table.t th{background:var(--page);color:var(--faint)}
 .mcard:hover:not(.dim){border-color:var(--line2)}
 .sz{background:var(--page)}
 @media(max-width:1320px){.steps a{padding-top:8px}}
+.rail .mark{font-size:14.5px;white-space:nowrap;gap:8px;padding-left:6px;padding-right:4px}
